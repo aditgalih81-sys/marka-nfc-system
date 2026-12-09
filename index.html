@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171717">
+  <title>MARKA | NFC Smart Solution</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f5f2;
+      color: #222;
+    }
+    header {
+      background: #171717;
+      color: white;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #d4a373;
+    }
+    header span {
+      font-size: 12px;
+      color: #bbb;
+    }
+    main {
+      max-width: 650px;
+      margin: 75px auto;
+      padding: 20px;
+      text-align: center;
+    }
+    .tag {
+      color: #a4774e;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+    h1 {
+      font-size: 38px;
+      margin: 18px 0;
+    }
+    .desc {
+      color: #777;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+    .panel {
+      background: white;
+      padding: 30px;
+      border-radius: 14px;
+      margin-top: 35px;
+      box-shadow: 0 8px 30px #0000000b;
+      text-align: left;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    input {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      background: #6d1f2f;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #521522; }
+    #message {
+      font-size: 13px;
+      color: #777;
+      margin-top: 15px;
+      line-height: 1.5;
+    }
+    footer {
+      text-align: center;
+      color: #999;
+      font-size: 12px;
+      padding: 30px;
+    }
+    @media(max-width:600px) {
+      main { margin: 40px auto; }
+      h1 { font-size: 30px; }
+      .panel { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MARKA.</div>
+  <span>SMART DIGITAL SOLUTION</span>
+</header>
+
+<main>
+  <div class="tag">WELCOME TO MARKA</div>
+  <h1>Connect Your World.</h1>
+  <p class="desc">
+    Solusi digital pintar untuk menghubungkan
+    bisnis Anda dengan pelanggan melalui
+    teknologi NFC.
+  </p>
+
+  <section class="panel">
+    <h2>Aktivasi Produk</h2>
+    <p class="desc">
+      Masukkan kode aktivasi yang terdapat
+      pada produk MARKA Anda.
+    </p>
+
+    <form id="activationForm">
+      <label for="code">Kode Aktivasi</label>
+      <input
+        id="code"
+        type="text"
+        placeholder="Contoh: MK-000123"
+        required
+      >
+      <button type="submit">LANJUTKAN AKTIVASI</button>
+    </form>
+
+    <div id="message">
+      Sistem aktivasi sedang dalam tahap pengembangan.
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 MARKA. Smart Digital Solution.
+</footer>
+
+<script>
+  document.getElementById("activationForm")
+    .addEventListener("submit", function(event) {
+      event.preventDefault();
+      document.getElementById("message").textContent =
+        "Terima kasih. Sistem aktivasi sedang disiapkan.";
+    });
+</script>
+
+</body>
+</html>
