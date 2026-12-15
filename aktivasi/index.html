@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171717">
+  <title>Aktivasi Produk | MARKA</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f5f2;
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: white;
+      padding: 32px 26px;
+      border-radius: 18px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.08);
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      color: #171717;
+    }
+
+    .subtitle {
+      color: #888;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    h1 {
+      font-size: 23px;
+      margin: 32px 0 10px;
+    }
+
+    p {
+      color: #666;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .product-code {
+      margin: 24px 0;
+      padding: 15px;
+      background: #f7f5f2;
+      border: 1px solid #e5e0da;
+      border-radius: 10px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      overflow-wrap: anywhere;
+    }
+
+    .notice {
+      font-size: 12px;
+      color: #999;
+      margin-top: 24px;
+    }
+
+    .error {
+      color: #b42318;
+      background: #fff1f0;
+      padding: 14px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <div class="logo">MARKA</div>
+    <div class="subtitle">NFC SMART SOLUTION</div>
+
+    <h1>Aktivasi Produk</h1>
+    <p>
+      Selamat datang di MARKA.
+      Produk NFC Anda siap untuk dihubungkan
+      dengan akun MARKA.
+    </p>
+
+    <div id="product-area"></div>
+
+    <div class="notice">
+      MARKA NFC Smart Solution
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const productCode = params.get("code");
+    const productArea = document.getElementById("product-area");
+
+    if (productCode && /^[A-Za-z0-9-]{3,80}$/.test(productCode)) {
+      productArea.innerHTML = `
+        <div class="product-code">
+          Kode Produk: ${productCode}
+        </div>
+        <p>
+          Identitas produk berhasil dibaca.
+          Silakan lanjutkan proses aktivasi.
+        </p>
+      `;
+    } else {
+      productArea.innerHTML = `
+        <div class="error">
+          Kode produk tidak ditemukan atau tidak valid.
+          Silakan scan QR Code produk MARKA kembali.
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
