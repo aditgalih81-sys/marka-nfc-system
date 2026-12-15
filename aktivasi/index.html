@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -14,113 +15,247 @@
       background: #f7f5f2;
       color: #222;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
     }
 
-    .card {
-      width: 100%;
-      max-width: 440px;
-      background: white;
-      padding: 32px 26px;
-      border-radius: 18px;
-      box-shadow: 0 8px 30px rgba(0,0,0,.08);
-      text-align: center;
+    header {
+      background: #171717;
+      color: white;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .logo {
-      font-size: 30px;
-      font-weight: bold;
-      letter-spacing: 3px;
-      color: #171717;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #d4a373;
     }
 
-    .subtitle {
-      color: #888;
-      font-size: 13px;
-      margin-top: 6px;
+    header span {
+      font-size: 12px;
+      color: #bbb;
+    }
+
+    main {
+      max-width: 650px;
+      margin: 65px auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .tag {
+      color: #a4774e;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
     }
 
     h1 {
-      font-size: 23px;
-      margin: 32px 0 10px;
+      font-size: 34px;
+      margin: 18px 0;
     }
 
-    p {
-      color: #666;
-      line-height: 1.6;
-      font-size: 14px;
+    .desc {
+      color: #777;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .panel {
+      background: white;
+      padding: 32px;
+      border-radius: 14px;
+      margin-top: 35px;
+      box-shadow: 0 8px 30px #0000000b;
+      text-align: left;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin: 0 0 12px;
+    }
+
+    .product-label {
+      font-size: 13px;
+      font-weight: bold;
+      color: #777;
+      margin-top: 26px;
     }
 
     .product-code {
-      margin: 24px 0;
-      padding: 15px;
       background: #f7f5f2;
       border: 1px solid #e5e0da;
-      border-radius: 10px;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 9px;
+      color: #171717;
+      font-size: 16px;
       font-weight: bold;
       letter-spacing: 1px;
       overflow-wrap: anywhere;
     }
 
-    .notice {
-      font-size: 12px;
-      color: #999;
-      margin-top: 24px;
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #f8f4ed;
+      border: 1px solid #eee2d2;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 22px;
+      color: #8a6848;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      min-width: 9px;
+      border-radius: 50%;
+      background: #d4a373;
+    }
+
+    .steps {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid #eee;
+    }
+
+    .steps h3 {
+      font-size: 15px;
+      margin-bottom: 17px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 14px 0;
+      color: #666;
+      font-size: 13px;
+    }
+
+    .number {
+      width: 27px;
+      height: 27px;
+      min-width: 27px;
+      border-radius: 50%;
+      background: #f1e7dc;
+      color: #8a6848;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
     }
 
     .error {
-      color: #b42318;
       background: #fff1f0;
-      padding: 14px;
-      border-radius: 10px;
+      color: #b42318;
+      border-radius: 8px;
+      padding: 16px;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: #999;
+      font-size: 12px;
+      padding: 30px;
+    }
+
+    @media(max-width:600px) {
+      header { padding: 20px 5%; }
+      header span { font-size: 10px; }
+      main { margin: 35px auto; }
+      h1 { font-size: 28px; }
+      .panel { padding: 23px; }
     }
   </style>
 </head>
 <body>
 
-  <main class="card">
-    <div class="logo">MARKA</div>
-    <div class="subtitle">NFC SMART SOLUTION</div>
+  <header>
+    <div class="logo">MARKA.</div>
+    <span>SMART DIGITAL SOLUTION</span>
+  </header>
 
-    <h1>Aktivasi Produk</h1>
-    <p>
-      Selamat datang di MARKA.
-      Produk NFC Anda siap untuk dihubungkan
-      dengan akun MARKA.
+  <main>
+    <div class="tag">WELCOME TO MARKA</div>
+    <h1>Connect Your World.</h1>
+    <p class="desc">
+      Satu langkah untuk menghubungkan produk
+      MARKA Anda dengan bisnis dan pelanggan.
     </p>
 
-    <div id="product-area"></div>
+    <section class="panel">
+      <h2>Aktivasi Produk</h2>
+      <p class="desc">
+        Identitas produk Anda telah terbaca.
+        Silakan lanjutkan proses aktivasi akun MARKA.
+      </p>
 
-    <div class="notice">
-      MARKA NFC Smart Solution
-    </div>
+      <div id="product-area"></div>
+
+      <div class="steps">
+        <h3>Proses Aktivasi</h3>
+
+        <div class="step">
+          <div class="number">1</div>
+          <span>Identifikasi produk MARKA</span>
+        </div>
+
+        <div class="step">
+          <div class="number">2</div>
+          <span>Masuk atau daftar akun MARKA</span>
+        </div>
+
+        <div class="step">
+          <div class="number">3</div>
+          <span>Hubungkan produk ke bisnis Anda</span>
+        </div>
+      </div>
+
+      <div class="status">
+        <span class="dot"></span>
+        <span>Tahap aktivasi akun akan segera dilanjutkan.</span>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    © 2026 MARKA. Smart Digital Solution.
+  </footer>
 
   <script>
     const params = new URLSearchParams(window.location.search);
     const productCode = params.get("code");
-    const productArea = document.getElementById("product-area");
+    const area = document.getElementById("product-area");
 
     if (productCode && /^[A-Za-z0-9-]{3,80}$/.test(productCode)) {
-      productArea.innerHTML = `
-        <div class="product-code">
-          Kode Produk: ${productCode}
-        </div>
-        <p>
-          Identitas produk berhasil dibaca.
-          Silakan lanjutkan proses aktivasi.
-        </p>
-      `;
+      const label = document.createElement("div");
+      label.className = "product-label";
+      label.textContent = "KODE PRODUK";
+
+      const code = document.createElement("div");
+      code.className = "product-code";
+      code.textContent = productCode;
+
+      area.appendChild(label);
+      area.appendChild(code);
     } else {
-      productArea.innerHTML = `
+      area.innerHTML = `
         <div class="error">
           Kode produk tidak ditemukan atau tidak valid.
-          Silakan scan QR Code produk MARKA kembali.
+          Silakan scan QR Code atau tap NFC produk MARKA kembali.
         </div>
       `;
+      document.querySelector(".steps").style.display = "none";
+      document.querySelector(".status").style.display = "none";
     }
   </script>
 
