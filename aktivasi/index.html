@@ -97,6 +97,102 @@
       overflow-wrap: anywhere;
     }
 
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin: 26px 0 22px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .tab {
+      border: 0;
+      background: transparent;
+      color: #888;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab.active {
+      color: #8a6848;
+      border-bottom-color: #d4a373;
+    }
+
+    .field {
+      margin: 17px 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      color: #555;
+      margin-bottom: 8px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ddd6ce;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: #b58b60;
+      box-shadow: 0 0 0 3px #d4a37322;
+    }
+
+    .hint {
+      color: #999;
+      font-size: 12px;
+      margin-top: 7px;
+      line-height: 1.5;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: 0;
+      background: #171717;
+      color: #d4a373;
+      padding: 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .submit-btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .message {
+      display: none;
+      padding: 14px;
+      border-radius: 8px;
+      margin-top: 18px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .message.error {
+      display: block;
+      background: #fff1f0;
+      color: #b42318;
+    }
+
+    .message.success {
+      display: block;
+      background: #edf8f0;
+      color: #216e39;
+    }
+
     .status {
       display: flex;
       align-items: center;
@@ -152,13 +248,27 @@
       font-weight: bold;
     }
 
-    .error {
+    .error-box {
       background: #fff1f0;
       color: #b42318;
       border-radius: 8px;
       padding: 16px;
       line-height: 1.6;
       font-size: 14px;
+    }
+
+    .success-box {
+      text-align: center;
+      padding: 20px 5px;
+    }
+
+    .success-icon {
+      font-size: 42px;
+      margin-bottom: 14px;
+    }
+
+    .success-box h2 {
+      color: #216e39;
     }
 
     footer {
@@ -177,87 +287,354 @@
     }
   </style>
 </head>
+
 <body>
 
-  <header>
-    <div class="logo">MARKA.</div>
-    <span>SMART DIGITAL SOLUTION</span>
-  </header>
+<header>
+  <div class="logo">MARKA.</div>
+  <span>SMART DIGITAL SOLUTION</span>
+</header>
 
-  <main>
-    <div class="tag">WELCOME TO MARKA</div>
-    <h1>Connect Your World.</h1>
-    <p class="desc">
-      Satu langkah untuk menghubungkan produk
-      MARKA Anda dengan bisnis dan pelanggan.
-    </p>
+<main>
+  <div class="tag">WELCOME TO MARKA</div>
+  <h1>Connect Your World.</h1>
+  <p class="desc">
+    Satu langkah untuk menghubungkan produk
+    MARKA Anda dengan bisnis dan pelanggan.
+  </p>
 
-    <section class="panel">
-      <h2>Aktivasi Produk</h2>
-      <p class="desc">
-        Identitas produk Anda telah terbaca.
-        Silakan lanjutkan proses aktivasi akun MARKA.
-      </p>
+  <section class="panel">
+    <div id="product-area"></div>
+    <div id="activation-area"></div>
 
-      <div id="product-area"></div>
+    <div class="steps" id="steps">
+      <h3>Proses Aktivasi</h3>
 
-      <div class="steps">
-        <h3>Proses Aktivasi</h3>
-
-        <div class="step">
-          <div class="number">1</div>
-          <span>Identifikasi produk MARKA</span>
-        </div>
-
-        <div class="step">
-          <div class="number">2</div>
-          <span>Masuk atau daftar akun MARKA</span>
-        </div>
-
-        <div class="step">
-          <div class="number">3</div>
-          <span>Hubungkan produk ke bisnis Anda</span>
-        </div>
+      <div class="step">
+        <div class="number">1</div>
+        <span>Identifikasi produk MARKA</span>
       </div>
 
-      <div class="status">
-        <span class="dot"></span>
-        <span>Tahap aktivasi akun akan segera dilanjutkan.</span>
+      <div class="step">
+        <div class="number">2</div>
+        <span>Masuk atau daftar akun MARKA</span>
       </div>
-    </section>
-  </main>
 
-  <footer>
-    © 2026 MARKA. Smart Digital Solution.
-  </footer>
+      <div class="step">
+        <div class="number">3</div>
+        <span>Hubungkan produk ke bisnis Anda</span>
+      </div>
+    </div>
 
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const productCode = params.get("code");
-    const area = document.getElementById("product-area");
+    <div class="status" id="status">
+      <span class="dot"></span>
+      <span>Produk siap untuk diaktivasi.</span>
+    </div>
+  </section>
+</main>
 
-    if (productCode && /^[A-Za-z0-9-]{3,80}$/.test(productCode)) {
-      const label = document.createElement("div");
-      label.className = "product-label";
-      label.textContent = "KODE PRODUK";
+<footer>
+  © 2026 MARKA. Smart Digital Solution.
+</footer>
 
-      const code = document.createElement("div");
-      code.className = "product-code";
-      code.textContent = productCode;
+<script>
+  // KONFIGURASI MARKA
+  const SUPABASE_URL =
+    "https://ftwugdlhshvxvrzrswiq.supabase.co";
 
-      area.appendChild(label);
-      area.appendChild(code);
-    } else {
-      area.innerHTML = `
-        <div class="error">
+  const PUBLISHABLE_KEY =
+    "sb_publishable_CeQuesFh2Dx_EdRN7jHHhw_GKZeObg";
+
+  const FUNCTION_URL =
+    SUPABASE_URL + "/functions/v1/";
+
+  const params = new URLSearchParams(window.location.search);
+  const productCode = params.get("code");
+
+  const productArea = document.getElementById("product-area");
+  const activationArea = document.getElementById("activation-area");
+  const statusArea = document.getElementById("status");
+
+  let currentMode = "login";
+  let isProcessing = false;
+
+  function showMessage(message, type = "error") {
+    const oldMessage = document.getElementById("form-message");
+
+    if (oldMessage) oldMessage.remove();
+
+    const element = document.createElement("div");
+    element.id = "form-message";
+    element.className = "message " + type;
+    element.textContent = message;
+
+    activationArea.appendChild(element);
+  }
+
+  async function callFunction(name, body, accessToken = null) {
+    const headers = {
+      "Content-Type": "application/json",
+      "apikey": PUBLISHABLE_KEY
+    };
+
+    if (accessToken) {
+      headers.Authorization = "Bearer " + accessToken;
+    }
+
+    const response = await fetch(
+      FUNCTION_URL + name,
+      {
+        method: "POST",
+        headers,
+        body: JSON.stringify(body)
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || result.success === false) {
+      throw new Error(
+        result.error ||
+        result.message ||
+        "Permintaan tidak berhasil."
+      );
+    }
+
+    return result;
+  }
+
+  function renderProduct() {
+    if (!productCode ||
+        !/^[A-Za-z0-9-]{3,80}$/.test(productCode)) {
+
+      productArea.innerHTML = `
+        <div class="error-box">
           Kode produk tidak ditemukan atau tidak valid.
           Silakan scan QR Code atau tap NFC produk MARKA kembali.
         </div>
       `;
-      document.querySelector(".steps").style.display = "none";
-      document.querySelector(".status").style.display = "none";
+
+      activationArea.innerHTML = "";
+      document.getElementById("steps").style.display = "none";
+      statusArea.style.display = "none";
+      return false;
     }
-  </script>
+
+    productArea.innerHTML = `
+      <h2>Aktivasi Produk</h2>
+      <p class="desc">
+        Identitas produk Anda telah terbaca.
+        Silakan masuk atau daftar untuk melanjutkan aktivasi.
+      </p>
+
+      <div class="product-label">KODE PRODUK</div>
+      <div class="product-code"></div>
+    `;
+
+    productArea.querySelector(".product-code").textContent =
+      productCode;
+
+    return true;
+  }
+
+  function renderForm() {
+    activationArea.innerHTML = `
+      <div class="tabs">
+        <button type="button" class="tab"
+          id="login-tab">Masuk</button>
+
+        <button type="button" class="tab"
+          id="register-tab">Daftar</button>
+      </div>
+
+      <form id="activation-form">
+        <div class="field">
+          <label for="business-name">Nama Bisnis</label>
+          <input
+            id="business-name"
+            type="text"
+            maxlength="120"
+            minlength="2"
+            placeholder="Contoh: Toko ABC"
+            autocomplete="organization"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="whatsapp">Nomor WhatsApp</label>
+          <input
+            id="whatsapp"
+            type="tel"
+            maxlength="20"
+            placeholder="08xxxxxxxxxx"
+            autocomplete="tel"
+            required
+          >
+          <div class="hint">
+            Gunakan nomor WhatsApp aktif Anda.
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pin">PIN 4 Angka</label>
+          <input
+            id="pin"
+            type="password"
+            inputmode="numeric"
+            maxlength="4"
+            pattern="[0-9]{4}"
+            placeholder="Masukkan PIN"
+            autocomplete="new-password"
+            required
+          >
+          <div class="hint">
+            PIN digunakan untuk masuk ke akun MARKA.
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">
+          Masuk dan Aktifkan Produk
+        </button>
+      </form>
+    `;
+
+    document.getElementById("login-tab").onclick = () => {
+      currentMode = "login";
+      renderForm();
+    };
+
+    document.getElementById("register-tab").onclick = () => {
+      currentMode = "register";
+      renderForm();
+    };
+
+    document.getElementById(
+      currentMode === "login" ? "login-tab" : "register-tab"
+    ).classList.add("active");
+
+    document.getElementById("submit-btn").textContent =
+      currentMode === "login"
+        ? "Masuk dan Aktifkan Produk"
+        : "Daftar dan Aktifkan Produk";
+
+    document.getElementById("activation-form").onsubmit =
+      handleSubmit;
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+
+    if (isProcessing) return;
+
+    const businessName =
+      document.getElementById("business-name").value.trim();
+
+    const whatsapp =
+      document.getElementById("whatsapp").value.trim();
+
+    const pin =
+      document.getElementById("pin").value.trim();
+
+    if (businessName.length < 2 || businessName.length > 120) {
+      showMessage("Nama bisnis harus 2–120 karakter.");
+      return;
+    }
+
+    if (!/^(\+?62|0|8)\d{8,14}$/.test(
+      whatsapp.replace(/[\s-]/g, "")
+    )) {
+      showMessage("Format nomor WhatsApp tidak valid.");
+      return;
+    }
+
+    if (!/^\d{4}$/.test(pin)) {
+      showMessage("PIN harus terdiri dari tepat 4 angka.");
+      return;
+    }
+
+    isProcessing = true;
+
+    const button = document.getElementById("submit-btn");
+    button.disabled = true;
+    button.textContent = "Memproses...";
+
+    try {
+      // 1. Registrasi jika pengguna memilih Daftar.
+      if (currentMode === "register") {
+        await callFunction("auth-register", {
+          business_name: businessName,
+          whatsapp: whatsapp,
+          pin: pin
+        });
+      }
+
+      // 2. Login untuk memperoleh access token.
+      const loginResult = await callFunction("auth-login", {
+        whatsapp: whatsapp,
+        pin: pin
+      });
+
+      if (!loginResult.access_token) {
+        throw new Error("Sesi login tidak berhasil dibuat.");
+      }
+
+      // 3. Aktivasi produk dengan sesi pengguna.
+      const activationResult = await callFunction(
+        "activate-product",
+        {
+          product_code: productCode,
+          business_name: businessName
+        },
+        loginResult.access_token
+      );
+
+      // 4. Tampilkan hasil aktivasi.
+      activationArea.innerHTML = `
+        <div class="success-box">
+          <div class="success-icon">✓</div>
+          <h2>Aktivasi Berhasil!</h2>
+          <p class="desc">
+            Produk MARKA Anda berhasil dihubungkan
+            dengan bisnis.
+          </p>
+          <div class="product-label">NAMA BISNIS</div>
+          <div class="product-code business-result"></div>
+          <div class="product-label">KODE PRODUK</div>
+          <div class="product-code code-result"></div>
+        </div>
+      `;
+
+      activationArea.querySelector(".business-result").textContent =
+        activationResult.product?.business_name || businessName;
+
+      activationArea.querySelector(".code-result").textContent =
+        activationResult.product?.product_code || productCode;
+
+      document.getElementById("steps").style.display = "none";
+
+      statusArea.innerHTML = `
+        <span class="dot" style="background:#27865b"></span>
+        <span>Produk MARKA sudah aktif dan terhubung.</span>
+      `;
+
+    } catch (error) {
+      showMessage(error.message || "Terjadi kesalahan. Silakan coba lagi.");
+
+      button.disabled = false;
+      button.textContent =
+        currentMode === "login"
+          ? "Masuk dan Aktifkan Produk"
+          : "Daftar dan Aktifkan Produk";
+
+      isProcessing = false;
+    }
+  }
+
+  if (renderProduct()) {
+    renderForm();
+  }
+</script>
 
 </body>
 </html>
